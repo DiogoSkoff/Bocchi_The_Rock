@@ -175,7 +175,32 @@ void relatorioFinal() {
     printf("Recuperacao: %d\n", recuperacao);
     printf("Reprovados: %d\n", reprovados);
 }
+void excluirAluno() {
 
+    int id;
+
+    if (total == 0) {
+        printf("\nNenhum aluno cadastrado.\n");
+        return;
+    }
+    printf("\nInforme o ID do aluno que deseja excluir: ");
+    scanf("%d", &id);
+
+    if (id < 1 || id > total) {
+        printf("\nAluno nao encontrado.\n");
+        return;
+    }
+    id--;
+    for (int i = id; i < total - 1; i++) {
+        alunos[i] = alunos[i + 1];
+    }
+    total--;
+    for (int i = 0; i < total; i++) {
+        alunos[i].id = i + 1;
+    }
+
+    printf("\nAluno excluido com sucesso!\n");
+}
 int main() {
 
     int op;
@@ -188,6 +213,7 @@ int main() {
         printf("3 - Lancar recuperacao\n");
         printf("4 - Listar alunos\n");
         printf("5 - Relatorio geral\n");
+        printf("6 - Excluir aluno\n");
         printf("0 - Sair\n");
 
         printf("Opcao: ");
@@ -215,6 +241,10 @@ int main() {
                 relatorioFinal();
                 break;
 
+            case 6:
+                excluirAluno();
+                break;
+            
             case 0:
                 printf("\nEncerrando...\n");
                 break;
